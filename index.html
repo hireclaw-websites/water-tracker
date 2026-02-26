@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaterTracker - Stay Hydrated</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>💧 WaterTracker</h1>
+            <p class="tagline">Stay hydrated, stay healthy</p>
+        </header>
+
+        <main>
+            <!-- Progress Section -->
+            <section class="progress-section">
+                <div class="water-container">
+                    <div class="water-glass">
+                        <div class="water-fill" id="waterFill"></div>
+                        <div class="glass-overlay">
+                            <span class="percentage" id="percentage">0%</span>
+                        </div>
+                    </div>
+                    <div class="droplet-decoration">💧</div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-value" id="currentIntake">0</span>
+                        <span class="stat-label">ml consumed</span>
+                    </div>
+                    <div class="stat-divider">/</div>
+                    <div class="stat">
+                        <span class="stat-value" id="dailyGoal">2000</span>
+                        <span class="stat-label">ml goal</span>
+                    </div>
+                </div>
+
+                <div class="streak" id="streakSection">
+                    <span class="streak-icon">🔥</span>
+                    <span class="streak-count" id="streakCount">0</span>
+                    <span class="streak-label">day streak</span>
+                </div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls-section">
+                <h2>Add Water</h2>
+                <div class="add-buttons">
+                    <button class="add-btn" data-amount="250">
+                        <span class="btn-icon">🥛</span>
+                        <span class="btn-text">Glass</span>
+                        <span class="btn-amount">250ml</span>
+                    </button>
+                    <button class="add-btn" data-amount="500">
+                        <span class="btn-icon">🥤</span>
+                        <span class="btn-text">Bottle</span>
+                        <span class="btn-amount">500ml</span>
+                    </button>
+                    <button class="add-btn" data-amount="750">
+                        <span class="btn-icon">🍶</span>
+                        <span class="btn-text">Large</span>
+                        <span class="btn-amount">750ml</span>
+                    </button>
+                </div>
+
+                <div class="custom-add">
+                    <input type="number" id="customAmount" placeholder="Custom amount (ml)" min="1" max="5000">
+                    <button id="addCustom" class="btn-primary">Add</button>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="settings-section">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label for="goalInput">Daily Goal (ml)</label>
+                    <input type="number" id="goalInput" value="2000" min="500" max="5000" step="100">
+                </div>
+                <div class="setting-item">
+                    <label for="reminderToggle">Reminders</label>
+                    <label class="toggle">
+                        <input type="checkbox" id="reminderToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item" id="reminderInterval" style="display: none;">
+                    <label for="reminderTime">Reminder Interval (hours)</label>
+                    <select id="reminderTime">
+                        <option value="1">Every hour</option>
+                        <option value="2" selected>Every 2 hours</option>
+                        <option value="3">Every 3 hours</option>
+                        <option value="4">Every 4 hours</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section">
+                <h2>Today's History</h2>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">No water added yet today. Start hydrating! 💧</p>
+                </div>
+                <button id="clearHistory" class="btn-secondary">Clear Today's History</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with 💙 for better hydration</p>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
